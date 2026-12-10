@@ -1,0 +1,93 @@
+# Unit 5: Pointers and Double Pointers in C
+
+## 1. Add Two Numbers Using Pointers
+**Question:** Write a program to add two numbers using pointers.
+
+### Code
+```c
+#include <stdio.h>
+
+int main() {
+    int a, b, sum;
+    int *p1 = &a, *p2 = &b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", p1, p2);
+
+    sum = *p1 + *p2;
+
+    printf("Sum = %d\n", sum);
+
+    return 0;
+}
+```
+
+### Output
+```text
+Enter two numbers: 15 25
+Sum = 40
+```
+
+---
+
+## 2. Swap Two Numbers Using Pointers
+**Question:** Write a program to swap two numbers using pointers.
+
+### Code
+```c
+#include <stdio.h>
+
+int main() {
+    int a, b, temp;
+    int *p1 = &a, *p2 = &b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", p1, p2);
+
+    printf("Before swapping: a = %d, b = %d\n", a, b);
+
+    temp = *p1;
+    *p1 = *p2;
+    *p2 = temp;
+
+    printf("After swapping: a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+```
+
+### Output
+```text
+Enter two numbers: 10 20
+Before swapping: a = 10, b = 20
+After swapping: a = 20, b = 10
+```
+
+---
+
+## 3. Display Value Using a Double Pointer
+**Question:** Write a program to declare a double pointer and display the value of a variable.
+
+### Code
+```c
+#include <stdio.h>
+
+int main() {
+    int num = 50;
+    int *ptr = #
+    int **pptr = &ptr;
+
+    printf("Value of num (direct) = %d\n", num);
+    printf("Value of num using pointer (*ptr) = %d\n", *ptr);
+    printf("Value of num using double pointer (**pptr) = %d\n", **pptr);
+
+    return 0;
+}
+```
+
+### Output
+```text
+Value of num (direct) = 50
+Value of num using pointer (*ptr) = 50
+Value of num using double pointer (**pptr) = 50
+```
