@@ -1,0 +1,127 @@
+# Unit 4: Structures, Unions, and Strings in C
+
+## 1. Student Details (Structure)
+**Question:** Write a C program using a structure to store and display a student's roll number, name, and age.
+
+### Code
+```c
+#include <stdio.h>
+
+struct Student {
+    int rollNo;
+    char name[50];
+    int age;
+};
+
+int main() {
+    struct Student s;
+
+    printf("Enter Roll Number: ");
+    scanf("%d", &s.rollNo);
+
+    printf("Enter Name: ");
+    scanf("%s", s.name);
+
+    printf("Enter Age: ");
+    scanf("%d", &s.age);
+
+    printf("\n--- Student Details ---\n");
+    printf("Roll Number: %d\n", s.rollNo);
+    printf("Name: %s\n", s.name);
+    printf("Age: %d\n", s.age);
+
+    return 0;
+}
+```
+
+### Output
+```text
+Enter Roll Number: 18
+Enter Name: Gaurav
+Enter Age: 19
+
+--- Student Details ---
+Roll Number: 18
+Name: Gaurav
+Age: 19
+```
+
+---
+
+## 2. Memory Sharing in Union (Unions)
+**Question:** Write a program to define a union containing an integer and float - demonstrate how memory is shared among its members.
+
+### Code
+```c
+#include <stdio.h>
+
+union Data {
+    int i;
+    float f;
+};
+
+int main() {
+    union Data d;
+
+    printf("Size of union Data = %zu bytes\n", sizeof(d));
+
+    d.i = 25;
+    printf("\nAfter assigning d.i = 25:\n");
+    printf("d.i = %d\n", d.i);
+
+    d.f = 3.14;
+    printf("\nAfter assigning d.f = 3.14 (d.i is overwritten):\n");
+    printf("d.f = %.2f\n", d.f);
+    printf("d.i (corrupted) = %d\n", d.i);
+
+    printf("\nShared memory address: %p\n", (void*)&d);
+
+    return 0;
+}
+```
+
+### Output
+```text
+Size of union Data = 4 bytes
+
+After assigning d.i = 25:
+d.i = 25
+
+After assigning d.f = 3.14 (d.i is overwritten):
+d.f = 3.14
+d.i (corrupted) = 1078523331
+
+Shared memory address: 0x0061FF1C
+```
+
+---
+
+## 3. String Length Without Built-in Functions (Strings)
+**Question:** Write a program to accept a string from the user and without using any built-in string functions, find the length of the string.
+
+### Code
+```c
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    int length = 0;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    while (str[length] != '\0') {
+        length++;
+    }
+
+    printf("Length of the string = %d\n", length);
+
+    return 0;
+}
+```
+
+### Output
+```text
+Enter a string: Programming
+Length of the string = 11
+```
